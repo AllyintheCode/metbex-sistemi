@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useEffect, useCallback } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
 
 import { PrinterService, ESCPOSEncoder } from "@/lib/printerService";
 
@@ -15,6 +15,10 @@ export function OrderProvider({ children }) {
   const [toast, setToast] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [printerName, setPrinterName] = useState(null);
+
+  const kitchenOrders = useMemo(() => orders.filter(o => o.status === "pending"), [orders]);
+  const readyOrders = useMemo(() => orders.filter(o => o.status === "ready"), [orders]);
+  const printedOrders = useMemo(() => archive.filter(o => o.status === "printed"), [archive]);
 
   // Connection logic
   const connectPrinter = async () => {
@@ -236,6 +240,9 @@ export function OrderProvider({ children }) {
       value={{
         orders,
         archive,
+        kitchenOrders,
+        readyOrders,
+        printedOrders,
         isLoading,
         createOrder,
         markReady,

@@ -48,10 +48,10 @@ export default function Kitchen() {
       ) : (
         <div className="kitchen-grid">
           {kitchenOrders.map((order) => (
-            <div key={order.id} className="kitchen-card">
+            <div key={order._id} className="kitchen-card">
               <div className="kitchen-card-header">
                 <div>
-                  <div className="order-id">#{order.id.slice(-5)}</div>
+                  <div className="order-id">#{order._id.slice(-5)}</div>
                   <div className="order-time">
                     {new Date(order.createdAt).toLocaleTimeString("az-AZ", {
                       hour: "2-digit",
@@ -93,7 +93,7 @@ export default function Kitchen() {
                 <OrderTimer startTime={order.createdAt} />
                 <button
                   className="btn-ready"
-                  onClick={() => markReady(order.id)}
+                  onClick={() => markReady(order._id)}
                 >
                   <span>✅</span> HAZIRDIR
                 </button>

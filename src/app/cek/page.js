@@ -12,7 +12,7 @@ export default function Receipts() {
 
   const handlePrint = (order) => {
     setPrintingOrder(order);
-    markPrinted(order.id);
+    markPrinted(order._id);
     setTimeout(() => {
       window.print();
       setPrintingOrder(null);
@@ -36,13 +36,13 @@ export default function Receipts() {
         ) : (
           <div className="receipt-list">
             {allReady.map((order) => (
-              <div key={order.id} className="receipt-card">
+              <div key={order._id} className="receipt-card">
                 <div className="receipt-card-header">
                   <div>
                     <span className={`receipt-status ${order.status === "ready" ? "ready" : "pending"}`}>
                       {order.status === "ready" ? "Yeni Hazır" : "Çap Edilib"}
                     </span>
-                    <div style={{ marginTop: '8px', fontWeight: '800' }}>#{order.id.slice(-5)}</div>
+                    <div style={{ marginTop: '8px', fontWeight: '800' }}>#{order._id.slice(-5)}</div>
                   </div>
                   <div className="table-info">
                      Masa {order.tableNumber}
@@ -69,7 +69,7 @@ export default function Receipts() {
                   <button 
                     className="btn-clear" 
                     style={{ marginTop: 0, width: 'auto', padding: '0 12px' }}
-                    onClick={() => deleteOrder(order.id)}
+                    onClick={() => deleteOrder(order._id)}
                   >
                     Sil
                   </button>
